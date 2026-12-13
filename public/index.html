@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="pv-token" content="__PV_SESSION_TOKEN__">
+  <title>PIXEL VAULT V3.0 · 软萌像素手账 — 本地 Google 账号与 2FA 管家</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="stylesheet" href="./fonts/fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Inline SVG Optical Liquid Glass Lens Displacement Filter (Zero External Assets) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="pvLiquidLens" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="7" result="lensNoise"/>
+        <feGaussianBlur in="lensNoise" stdDeviation="2.4" result="smoothMap"/>
+        <feDisplacementMap in="SourceGraphic" in2="smoothMap" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="appShell" class="app-shell refract-on" data-theme="light">
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="ambient-orb orb-peach"></div>
+      <div class="ambient-orb orb-sky"></div>
+      <div class="ambient-orb orb-mint"></div>
+      <div class="ambient-orb orb-lavender"></div>
+    </div>
+    <div class="pixel-grid-bg" aria-hidden="true"></div>
+    <div class="acrylic-noise" aria-hidden="true"></div>
+
+    <div id="appContent" class="app-content">
+      <div id="demoBanner" class="demo-banner">
+        <div class="demo-banner-left">
+          <span class="font-pixel" style="font-size:max(10px,0.65rem);color:var(--accent-mint);">DEMO</span>
+          <span>当前为体验示例数据（所有账号与 2FA 密钥均为虚构），你可以随时清空并录入自己的真实 Google 账号，数据仅保存在本机。</span>
+        </div>
+        <div class="demo-banner-actions">
+          <button id="bannerClearDemoBtn" class="mini-action-btn liquid-pill" type="button">清空示例开始使用</button>
+          <button id="bannerDismissBtn" class="mini-action-btn liquid-pill" type="button">先逛逛</button>
+        </div>
+      </div>
+
+      <header class="top-ribbon liquid-glass specular-host">
+        <div class="brand-group">
+          <button id="brandMascotBtn" class="brand-squircle" type="button" title="点我摸摸头放像素礼花！">
+            <svg class="brand-mascot pet-sprite" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="2" y="1" width="2" height="2" fill="#fffaf3"/><rect x="8" y="1" width="2" height="2" fill="#fffaf3"/>
+              <rect x="3" y="2" width="1" height="1" fill="#ff9eb5"/><rect x="8" y="2" width="1" height="1" fill="#ff9eb5"/>
+              <rect x="2" y="3" width="8" height="1" fill="#fffaf3"/><rect x="1" y="4" width="10" height="5" fill="#fffaf3"/>
+              <rect x="2" y="9" width="8" height="1" fill="#ece6dc"/>
+              <rect x="2" y="10" width="2" height="1" fill="#dcd4c8"/><rect x="5" y="10" width="2" height="1" fill="#dcd4c8"/><rect x="8" y="10" width="2" height="1" fill="#dcd4c8"/>
+              <g class="m-eye pet-eye">
+                <rect x="3" y="5" width="1" height="2" fill="#1c1f26"/><rect x="8" y="5" width="1" height="2" fill="#1c1f26"/>
+                <rect x="3" y="5" width="1" height="1" fill="#6ee7b7"/><rect x="8" y="5" width="1" height="1" fill="#6ee7b7"/>
+              </g>
+              <rect x="2" y="7" width="1" height="1" fill="#ff9eb5"/><rect x="9" y="7" width="1" height="1" fill="#ff9eb5"/>
+              <rect x="5" y="7" width="2" height="1" fill="#52525b"/>
+            </svg>
+          </button>
+          <div class="brand-meta">
+            <div class="brand-title-row">
+              <span class="brand-name font-pixel">PIXEL VAULT</span>
+              <span class="ver-pill font-pixel">V3.0</span>
+            </div>
+            <span class="brand-sub">软萌像素手账 · 本地账号与 2FA 管家</span>
+          </div>
+        </div>
+
+        <nav id="viewNav" class="view-nav" role="tablist" aria-label="主视图切换">
+          <button class="nav-tab active" data-view="accounts" type="button" role="tab" aria-selected="true">📒 账号手账</button>
+          <button class="nav-tab" data-view="totpwall" type="button" role="tab" aria-selected="false">
+            <span>🔢 2FA 墙</span>
+            <span id="totpWallBadge" class="nav-badge ok font-pixel">0</span>
+          </button>
+          <button class="nav-tab" data-view="dashboard" type="button" role="tab" aria-selected="false">📊 365天</button>
+        </nav>
+
+        <label class="search-box liquid-input" for="searchInput">
+          <svg class="px-mini-icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" style="opacity:0.65;">
+            <path fill="currentColor" d="M3 1h4v1H3zM2 2h1v1H2zM7 2h1v1H7zM1 3h1v4H1zM8 3h1v4H8zM2 7h1v1H2zM7 7h1v1H7zM3 8h4v1H3zM8 8h1v1H8zM9 9h1v1H9zM10 10h1v1h-1z"/>
+          </svg>
+          <input id="searchInput" type="text" placeholder="搜索昵称 / Gmail / 手机 / #标签 / 备注..." autocomplete="off">
+          <button id="searchClearBtn" class="search-clear" type="button" title="清空搜索" aria-label="清空搜索">×</button>
+          <span class="kbd-hint font-pixel">^K</span>
+        </label>
+
+        <div class="ribbon-actions">
+          <div class="appearance-anchor">
+            <button id="appearanceToggleBtn" class="appearance-trigger liquid-pill" type="button" aria-expanded="false" aria-controls="appearancePopover" title="外观皮肤、光学玻璃、8-bit 音效与缩放控制中心">
+              <span id="appearanceIconSlot"></span>
+              <span>外观</span>
+              <span id="appearanceThemeDot" class="appearance-dot"></span>
+            </button>
+            <div id="appearancePopover" class="appearance-popover liquid-glass" role="dialog" aria-label="外观与交互控制中心">
+              <div class="cc-head">
+                <span class="font-pixel" style="font-size:max(9.5px,0.6rem);color:var(--accent-mint);">APPEARANCE CONTROL</span>
+                <span id="appearanceThemeName" style="font-size:max(10.5px,0.7rem);color:var(--ink-2);font-weight:600;">暖石液态玻璃</span>
+              </div>
+              <div id="themeModeGroup" class="cc-mode-seg" role="group" aria-label="明暗切换模式">
+                <button class="cc-mode-btn active" data-theme-mode="auto" type="button" title="跟随系统深浅色，且夜间 19:00–07:00 自动启用暗色">🌓 智能昼夜</button>
+                <button class="cc-mode-btn" data-theme-mode="system" type="button" title="严格跟随操作系统深浅色外观">🖥️ 跟随系统</button>
+                <button class="cc-mode-btn" data-theme-mode="manual" type="button" title="固定使用下方选中的主题">🎨 手动固定</button>
+              </div>
+              <div id="themeAutoHint" class="cc-auto-hint">跟随系统 · 夜间 (19:00–07:00) 自动切换暗色</div>
+              <div id="themeSwatches" class="theme-grid" role="group" aria-label="6 套精选主题皮肤">
+                <button class="theme-tile active" data-theme-pick="light" type="button">
+                  <span class="theme-role-badge" data-role-for="light"></span>
+                  <span class="theme-orb" style="background:linear-gradient(135deg,#f7f4ee,#e2d1bc,#34d399);"></span>
+                  <span class="theme-tile-name">暖石玻璃</span>
+                </button>
+                <button class="theme-tile" data-theme-pick="matcha" type="button">
+                  <span class="theme-role-badge" data-role-for="matcha"></span>
+                  <span class="theme-orb" style="background:linear-gradient(135deg,#e4f1e6,#b7e4c7,#1d7a4f);"></span>
+                  <span class="theme-tile-name">抹茶和纸</span>
+                </button>
+                <button class="theme-tile" data-theme-pick="sakura" type="button">
+                  <span class="theme-role-badge" data-role-for="sakura"></span>
+                  <span class="theme-orb" style="background:linear-gradient(135deg,#fde8f1,#f9a8d4,#be2c68);"></span>
+                  <span class="theme-tile-name">樱花汽水</span>
+                </button>
+                <button class="theme-tile" data-theme-pick="dark" type="button">
+                  <span class="theme-role-badge" data-role-for="dark"></span>
+                  <span class="theme-orb" style="background:linear-gradient(135deg,#171c2b,#2b344d,#34d399);"></span>
+                  <span class="theme-tile-name">暮光星夜</span>
+                </button>
+                <button class="theme-tile" data-theme-pick="espresso" type="button">
+                  <span class="theme-role-badge" data-role-for="espresso"></span>
+                  <span class="theme-orb" style="background:linear-gradient(135deg,#1c1512,#3b2820,#f59e0b);"></span>
+                  <span class="theme-tile-name">焦糖拿铁</span>
+                </button>
+                <button class="theme-tile" data-theme-pick="cyber" type="button">
+                  <span class="theme-role-badge" data-role-for="cyber"></span>
+                  <span class="theme-orb" style="background:linear-gradient(135deg,#071316,#132b30,#22ffaa);"></span>
+                  <span class="theme-tile-name">像素霓虹</span>
+                </button>
+              </div>
+              <div class="cc-toggles">
+                <button id="refractToggleBtn" class="cc-toggle-btn liquid-pill active" type="button" title="开关 SVG 光学折射液态玻璃">
+                  <span id="refractIconSlot"></span>
+                  <span>光学折射</span>
+                </button>
+                <button id="sfxToggleBtn" class="cc-toggle-btn liquid-pill active" type="button" title="开关 ZzFX 8-bit 微交互音效">
+                  <span id="sfxIconSlot"></span>
+                  <span>8-bit 音效</span>
+                </button>
+              </div>
+              <div class="cc-scale-row">
+                <span style="font-size:max(10.5px,0.7rem);color:var(--ink-2);font-weight:600;">界面比例</span>
+                <button id="scaleToggleBtn" class="scale-pill liquid-pill font-pixel" type="button" title="点击切换自动同比例缩放 / 手动比例" aria-label="切换窗口显示比例"></button>
+              </div>
+            </div>
+          </div>
+          <button id="privacyToggleBtn" class="icon-btn liquid-pill" type="button" title="一键防窥遮罩 (Ctrl+Shift+H)" aria-label="一键防窥遮罩"></button>
+          <button id="vaultCenterBtn" class="icon-btn liquid-pill" type="button" title="安全加密与本地备份管理" aria-label="安全与备份"></button>
+          <button id="quickLockBtn" class="icon-btn liquid-pill" type="button" title="立即锁定保险库" aria-label="立即锁定" style="display:none;"></button>
+          <button id="openAddModalBtn" class="add-btn jelly-btn-primary" type="button">
+            <svg style="width:0.7rem;height:0.7rem;" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="currentColor" d="M4 1h2v8H4zM1 4h8v2H1z"/>
+            </svg>
+            <span>新建账号</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- View 1: Split Accounts & Diary Workspace -->
+      <main id="accountsWorkspace" class="split-workspace">
+        <aside class="roster-pane liquid-glass specular-host" aria-label="Google 账号列表">
+          <div class="roster-header">
+            <div class="roster-title-bar">
+              <span class="micro-label font-pixel">
+                <svg style="width:0.62rem;height:0.62rem;" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--accent-mint)" d="M3 0h2v8H3zM0 3h8v2H0z"/></svg>
+                ACCOUNTS
+              </span>
+              <div style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span class="drag-tip-mini" title="拖动账号卡片可自定义顺序">↕ 拖拽排序</span>
+                <span id="rosterCountBadge" class="roster-count-badge font-pixel">0 / 0</span>
+              </div>
+            </div>
+            <div id="statusFilterBar" class="status-filter-bar" role="tablist" aria-label="按账号可用状态筛选">
+              <button class="status-ftab active" data-status-filter="all" type="button" role="tab" aria-selected="true">全部状态</button>
+              <button class="status-ftab sf-active" data-status-filter="active" type="button" role="tab" aria-selected="false">🟢 活跃 <span class="sf-cnt" data-sf-cnt="active">0</span></button>
+              <button class="status-ftab sf-inactive" data-status-filter="inactive" type="button" role="tab" aria-selected="false">🟡 非活跃 <span class="sf-cnt" data-sf-cnt="inactive">0</span></button>
+              <button class="status-ftab sf-cooldown" data-status-filter="cooldown" type="button" role="tab" aria-selected="false">⏳ 冷却 <span class="sf-cnt" data-sf-cnt="cooldown">0</span></button>
+              <button class="status-ftab sf-attention" data-status-filter="attention" type="button" role="tab" aria-selected="false">⚠ 需验证 <span class="sf-cnt" data-sf-cnt="attention">0</span></button>
+            </div>
+            <div id="filterTabs" class="filter-tabs" role="tablist" aria-label="账号分组筛选"></div>
+            <div id="activeTagBanner" class="active-tag-banner">
+              <span id="activeTagText" class="font-pixel"></span>
+              <button id="clearTagFilterBtn" type="button" aria-label="清除标签筛选">清除 ×</button>
+            </div>
+          </div>
+          <div id="rosterList" class="roster-list slim-scroll"></div>
+        </aside>
+
+        <section id="detailPane" class="detail-pane liquid-glass specular-host slim-scroll" aria-label="账号详情与登录手账"></section>
+      </main>
+
+      <!-- View 2: Live 2FA Quick Lookup Wall -->
+      <main id="totpWallWorkspace" class="full-workspace" style="display:none;">
+        <section id="totpWallPane" class="panel-full liquid-glass specular-host slim-scroll" aria-label="2FA 动态码速查墙"></section>
+      </main>
+
+      <!-- View 3: 365-Day Annual Pixel Dashboard & Pet Pasture -->
+      <main id="dashboardWorkspace" class="full-workspace" style="display:none;">
+        <section id="dashboardPane" class="panel-full liquid-glass specular-host slim-scroll" aria-label="365天手账统计总览"></section>
+      </main>
+
+      <footer class="bottom-status liquid-glass">
+        <div class="status-left">
+          <span class="pixel-led led-active"></span>
+          <span id="runtimeBadge" class="status-online font-pixel">LOCAL VAULT · 在线</span>
+          <span id="saveStateText">本地加密存储就绪</span>
+          <div id="clipCountdownPill" class="clip-countdown-pill" aria-live="polite">
+            <span id="clipCountdownText">⏳ 剪贴板 30s 后焚毁</span>
+            <span class="clip-bar"><span id="clipBarFill" class="clip-bar-fill"></span></span>
+            <button id="clipWipeNowBtn" class="clip-wipe-btn" type="button">立即清空</button>
+          </div>
+        </div>
+        <div class="status-right">
+          <button id="clipDurationBtn" class="clip-dur-btn font-pixel" type="button" title="点击切换复制敏感凭据后的剪贴板自动清空时长">⏳ 30S</button>
+          <span id="footerStats" class="font-pixel">0 ACCOUNTS · 0 LOGINS</span>
+          <span class="font-pixel" style="opacity:0.8;">^K · ^⇧H</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Account Create / Edit Modal -->
+    <div id="accountModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+      <div class="modal-panel liquid-glass slim-scroll">
+        <div class="modal-head">
+          <h2 id="accountModalTitle" class="modal-title">
+            <svg class="px-mini-icon-lg" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="var(--accent-mint)" d="M5 1h2v10H5zM1 5h10v2H1z"/><rect x="4" y="4" width="4" height="4" fill="#6ee7b7"/>
+            </svg>
+            <span id="accountModalTitleText">新建 Google 账号手账</span>
+          </h2>
+          <button id="closeAccountModalBtn" class="icon-btn liquid-pill" type="button" style="width:1.85rem;height:1.85rem;" title="关闭" aria-label="关闭窗口">×</button>
+        </div>
+
+        <form id="accountForm" style="display:flex;flex-direction:column;gap:0.7rem;">
+          <input id="fEditId" type="hidden">
+          <div class="form-field full">
+            <div class="avatar-picker-head">
+              <label id="avatarPickerMeta">选择活体像素宠物头像（32 款）</label>
+              <div class="avatar-picker-tools">
+                <button id="toggleUnusedAvatarsBtn" class="mini-action-btn liquid-pill" type="button" style="height:1.55rem;padding:0 0.48rem;">✨ 仅看未用</button>
+                <button id="randomUnusedAvatarBtn" class="mini-action-btn mint" type="button" style="height:1.55rem;padding:0 0.48rem;">🎲 随机未用</button>
+              </div>
+            </div>
+            <div id="avatarPicker" class="avatar-picker slim-scroll"></div>
+            <div id="avatarUsageHint" class="avatar-usage-hint"></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fAlias">账号昵称 / 用途 *</label>
+              <input id="fAlias" class="form-control liquid-input" type="text" placeholder="如：主力开发 · AI Studio" required>
+            </div>
+            <div class="form-field">
+              <label for="fEmail">Gmail 地址 *</label>
+              <input id="fEmail" class="form-control liquid-input font-code" type="email" placeholder="name@gmail.com" required>
+            </div>
+            <div class="form-field full">
+              <label for="fPassword">登录密码 *</label>
+              <div class="pwd-gen-wrap">
+                <input id="fPassword" class="form-control liquid-input font-code" type="text" placeholder="输入或一键生成高强度密码" autocomplete="off" required>
+                <button id="genPwdBtn" class="mini-action-btn liquid-pill" type="button" style="height:2.2rem;padding:0 0.65rem;">🎲 随机生成</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="fPhone">绑定手机号</label>
+              <input id="fPhone" class="form-control liquid-input font-code" type="text" placeholder="如：+86 138 0013 5621">
+            </div>
+            <div class="form-field">
+              <label for="fRecovery">辅助邮箱</label>
+              <input id="fRecovery" class="form-control liquid-input font-code" type="email" placeholder="backup@outlook.com">
+            </div>
+            <div class="form-field full">
+              <label for="fTotpSecret">离线 2FA 密钥（可选，支持 Base32 密钥或 otpauth:// 链接）</label>
+              <input id="fTotpSecret" class="form-control liquid-input font-code" type="text" placeholder="如：JBSWY3DPEHPK3PXP（保存后即可实时生成 6 位动态验证码）" autocomplete="off">
+            </div>
+            <div class="form-field">
+              <div class="field-label-row">
+                <label for="fCategory">账号分组（可自定义）</label>
+                <button id="manageCategoryFromAccountBtn" class="inline-link-btn" type="button">⚙️ 管理分组</button>
+              </div>
+              <select id="fCategory" class="form-control liquid-input"></select>
+            </div>
+            <div class="form-field">
+              <label for="fStatus">当前状态</label>
+              <select id="fStatus" class="form-control liquid-input">
+                <option value="active">活跃</option>
+                <option value="cooldown">冷却中</option>
+                <option value="attention">需验证</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fTags">标签（空格或逗号分隔）</label>
+              <input id="fTags" class="form-control liquid-input font-code" type="text" placeholder="#Gemini #主号">
+            </div>
+            <div class="form-field">
+              <label for="fLoginCount">累计登录次数（可手动校准）</label>
+              <input id="fLoginCount" class="form-control liquid-input font-code" type="number" min="0" step="1" value="0">
+            </div>
+            <div class="form-field full">
+              <label for="fRecoveryCodes">Google 一次性恢复码（支持每行 1 组或直接粘贴 Google 两列表格）</label>
+              <textarea id="fRecoveryCodes" class="note-edit-area liquid-input font-code" placeholder="8492 1034&#10;3175 6920&#10;5821 4409 (已用)"></textarea>
+            </div>
+            <div class="form-field full">
+              <label for="fNote">2FA / 代理节点 / 注册备注</label>
+              <textarea id="fNote" class="note-edit-area liquid-input" placeholder="记录二步验证方式、常用地区节点或注册说明..."></textarea>
+            </div>
+          </div>
+          <label class="checkbox-line">
+            <input id="fPinned" type="checkbox" checked>
+            <span>⭐ 收藏置顶到常用列表</span>
+          </label>
+          <div class="modal-foot">
+            <button id="cancelAccountModalBtn" class="btn-ghost" type="button">取消</button>
+            <button id="saveAccountBtn" class="add-btn jelly-btn-primary" type="submit">保存账号</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Custom Account Category / Group Manager Modal -->
+    <div id="categoryModalBackdrop" class="modal-backdrop category-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+      <div class="modal-panel liquid-glass slim-scroll" style="max-width:30rem;">
+        <div class="modal-head">
+          <h2 id="categoryModalTitle" class="modal-title">
+            <span>🗂️ 自定义账号分组管理</span>
+          </h2>
+          <button id="closeCategoryModalBtn" class="icon-btn liquid-pill" type="button" style="width:1.85rem;height:1.85rem;" title="关闭" aria-label="关闭">×</button>
+        </div>
+        <p class="vault-section-desc">可以自由新建、重命名、排序或删除分组（如自建号、购入号、主力号、备用号等）。修改分组名后，组内所有账号会自动同步更新。</p>
+        <form id="addCategoryForm" class="cat-add-row">
+          <input id="newCategoryInput" class="form-control liquid-input" type="text" maxlength="24" placeholder="输入新分组名称（如：AI 主力号 / 备用白号）..." autocomplete="off">
+          <button id="addCategoryBtn" class="add-btn jelly-btn-primary" type="submit" style="height:2.2rem;flex-shrink:0;">+ 添加</button>
+        </form>
+        <div id="categoryManagerList" class="cat-manager-list slim-scroll"></div>
+        <div class="modal-foot" style="justify-content:space-between;">
+          <button id="resetDefaultCategoriesBtn" class="mini-action-btn liquid-pill" type="button">↺ 补回默认分组</button>
+          <button id="doneCategoryModalBtn" class="add-btn jelly-btn-primary" type="button">完成</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security & Local Backup Center Modal -->
+    <div id="vaultModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle">
+      <div class="modal-panel liquid-glass slim-scroll">
+        <div class="modal-head">
+          <h2 id="vaultModalTitle" class="modal-title">
+            <span id="vaultModalIcon"></span>
+            <span>安全加密 · 本地数据与备份中心</span>
+          </h2>
+          <button id="closeVaultModalBtn" class="icon-btn liquid-pill" type="button" style="width:1.85rem;height:1.85rem;" title="关闭" aria-label="关闭窗口">×</button>
+        </div>
+
+        <div class="vault-section">
+          <div class="vault-section-title">
+            <span>本地存储位置与运行模式</span>
+            <span id="vaultModePill" class="ver-pill font-pixel">LOCAL</span>
+          </div>
+          <p id="vaultPathText" class="vault-section-desc font-code">加载中...</p>
+          <div class="vault-btn-row">
+            <button id="openDataDirBtn" class="mini-action-btn liquid-pill" type="button">打开数据文件夹</button>
+            <span id="vaultBackupInfo" style="font-size:0.72rem;color:var(--ink-3);"></span>
+          </div>
+        </div>
+
+        <form id="passcodeForm" class="vault-section">
+          <input type="text" name="username" value="pixel-vault" autocomplete="username" hidden aria-hidden="true">
+          <div class="vault-section-title">
+            <span>本地主口令加密（AES-256-GCM）</span>
+            <span id="vaultEncryptBadge" class="ver-pill font-pixel">未开启</span>
+          </div>
+          <p class="vault-section-desc">开启后，本地磁盘上的 <code class="font-code">vault.json</code> 将以 PBKDF2-SHA256 + AES-256-GCM 全量加密保存（含所有 2FA 密钥与恢复码），并自动清除旧明文滚动备份。</p>
+          <div id="passcodeFormArea" class="form-grid">
+            <div class="form-field full" id="curPasscodeField" style="display:none;">
+              <label for="vCurPasscode">当前主口令</label>
+              <input id="vCurPasscode" class="form-control liquid-input font-code" type="password" autocomplete="current-password" placeholder="输入原口令">
+            </div>
+            <div class="form-field">
+              <label for="vNewPasscode">新主口令（至少 4 位，建议 8 位以上）</label>
+              <input id="vNewPasscode" class="form-control liquid-input font-code" type="password" autocomplete="new-password" placeholder="设置本地解锁口令">
+            </div>
+            <div class="form-field">
+              <label for="vConfirmPasscode">确认新主口令</label>
+              <input id="vConfirmPasscode" class="form-control liquid-input font-code" type="password" autocomplete="new-password" placeholder="再次输入确认">
+            </div>
+          </div>
+          <div class="vault-btn-row">
+            <button id="savePasscodeBtn" class="mini-action-btn jelly-btn-primary" type="submit" style="height:2rem;padding:0 0.75rem;">启用 / 修改主口令</button>
+            <button id="lockNowBtn" class="mini-action-btn liquid-pill" type="button" style="display:none;">立即锁定</button>
+            <button id="disablePasscodeBtn" class="mini-action-btn liquid-pill warn" type="button" style="display:none;">关闭加密</button>
+          </div>
+        </form>
+
+        <form id="backupPasscodeForm" class="vault-section">
+          <input type="text" name="username" value="pixel-vault-backup" autocomplete="username" hidden aria-hidden="true">
+          <div class="vault-section-title">
+            <span>导出与导入备份（换电脑 / 迁移）</span>
+          </div>
+          <p class="vault-section-desc">推荐导出加密 <code class="font-code">.pvault</code> 备份，跨设备同步更安全；导入时可选择「合并」或「覆盖」。</p>
+          <div class="vault-btn-row">
+            <input id="backupPasscodeInput" class="form-control liquid-input font-code" type="password" autocomplete="new-password" placeholder="加密备份口令（导出 .pvault 或导入加密文件时填写）" style="flex:1;min-width:12rem;height:2rem;">
+          </div>
+          <div class="vault-btn-row">
+            <button id="exportEncryptedBtn" class="mini-action-btn mint" type="button">导出加密备份 (.pvault)</button>
+            <button id="exportPlainBtn" class="mini-action-btn liquid-pill" type="button">导出 JSON 明文备份</button>
+            <button id="importMergeBtn" class="mini-action-btn liquid-pill" type="button">导入并合并</button>
+            <button id="importReplaceBtn" class="mini-action-btn liquid-pill warn" type="button">导入并覆盖</button>
+            <input id="importFileInput" type="file" accept=".json,.pvault,application/json" style="display:none;">
+          </div>
+        </form>
+
+        <div class="vault-section">
+          <div class="vault-section-title">
+            <span>Google 身份验证器双向迁移（批量导入 / 反向导出）</span>
+            <span class="ver-pill font-pixel">OFFLINE</span>
+          </div>
+          <p class="vault-section-desc">支持纯本地离线导入 Google Authenticator「导出账号」二维码（<code class="font-code">otpauth-migration://</code>），也支持将手账中所有 2FA 反向打包生成标准迁移二维码扫回新手机。</p>
+          <div class="vault-btn-row">
+            <button id="openBatchTotpFromVaultBtn" class="mini-action-btn mint" type="button">📦 批量导入 Google 2FA 二维码</button>
+            <button id="openBatchExportFromVaultBtn" class="mini-action-btn liquid-pill" type="button">📤 反向导出 Google 迁移二维码</button>
+          </div>
+        </div>
+
+        <div class="vault-section">
+          <div class="vault-section-title">
+            <span>示例数据与重置</span>
+          </div>
+          <div class="vault-btn-row">
+            <button id="loadSampleBtn" class="mini-action-btn liquid-pill" type="button">重新加载示例数据</button>
+            <button id="clearAllBtn" class="mini-action-btn liquid-pill warn" type="button">清空全部账号</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Holographic Pixel Pass Card Modal -->
+    <div id="holoModalBackdrop" class="modal-backdrop holo-backdrop" role="dialog" aria-modal="true" aria-label="3D 全息像素通行证">
+      <div class="holo-modal-inner">
+        <div class="font-pixel holo-hint">✦ MOVE MOUSE TO TILT HOLO FOIL PASS ✦</div>
+        <div id="holoScene" class="holo-scene">
+          <div id="holoFlipper" class="holo-flipper">
+            <div id="holoFront" class="holo-card-face holo-front"></div>
+            <div id="holoBack" class="holo-card-face holo-back"></div>
+          </div>
+        </div>
+        <div class="holo-controls">
+          <button id="holoFlipBtn" class="mini-action-btn liquid-pill" type="button" style="height:2.1rem;padding:0 0.85rem;">🔄 翻转卡背</button>
+          <button id="closeHoloModalBtn" class="add-btn jelly-btn-primary" type="button" style="height:2.1rem;">关闭通行证</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2FA TOTP Setup & Offline QR Scanner / Generator Modal -->
+    <div id="totpModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="totpModalTitle">
+      <div class="modal-panel liquid-glass slim-scroll" style="max-width:30rem;">
+        <div class="modal-head">
+          <h2 id="totpModalTitle" class="modal-title">
+            <span>🔐 离线 2FA 动态码绑定与二维码同步</span>
+          </h2>
+          <button id="closeTotpModalBtn" class="icon-btn liquid-pill" type="button" style="width:1.85rem;height:1.85rem;" title="关闭" aria-label="关闭">×</button>
+        </div>
+
+        <div id="qrDropzone" class="qr-dropzone">
+          <div class="scan-laser"></div>
+          <div id="totpQrPreview" class="qr-preview-holder"></div>
+          <div id="totpQrCaption" class="qr-caption">支持 <strong>Ctrl+V 直接粘贴 Google 2FA 二维码截图</strong>（单个或批量导出图均可）、拖入或选择图片离线解析</div>
+          <div class="vault-btn-row" style="justify-content:center;">
+            <button id="pickQrImageBtn" class="mini-action-btn mint" type="button">📷 选择二维码图片</button>
+            <button id="openBatchTotpFromSingleBtn" class="mini-action-btn liquid-pill" type="button">📦 批量导入多张导出图</button>
+            <button id="copyOtpUriBtn" class="mini-action-btn liquid-pill" type="button" style="display:none;">📋 复制 otpauth:// 链接</button>
+            <input id="qrFileInput" type="file" accept="image/*" style="display:none;">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="totpModalSecretInput">Base32 密钥或 <code class="font-code">otpauth://totp/...</code> 链接</label>
+          <input id="totpModalSecretInput" class="form-control liquid-input font-code" type="text" placeholder="如：JBSWY3DPEHPK3PXP 或粘贴完整 otpauth:// URI" autocomplete="off">
+        </div>
+
+        <div class="totp-preview-bar">
+          <div>
+            <div style="font-size:max(10px,0.68rem);color:var(--ink-3);">实时离线出码预览 (RFC-6238 SHA1)</div>
+            <div id="totpModalPreviewCode" class="font-code" style="font-size:1.35rem;font-weight:700;color:var(--accent-mint);letter-spacing:0.12em;">--- ---</div>
+          </div>
+          <div style="display:flex;gap:0.4rem;">
+            <button id="removeTotpBtn" class="mini-action-btn liquid-pill warn" type="button" style="height:2.1rem;display:none;">解绑</button>
+            <button id="saveTotpModalBtn" class="add-btn jelly-btn-primary" type="button" style="height:2.1rem;">保存 2FA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Batch Google Authenticator (otpauth-migration://) Offline Import Modal -->
+    <div id="batchTotpModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="batchTotpModalTitle">
+      <div class="modal-panel liquid-glass slim-scroll" style="max-width:44rem;">
+        <div class="modal-head">
+          <h2 id="batchTotpModalTitle" class="modal-title">
+            <span>📦 批量导入 Google 身份验证器 2FA（纯离线）</span>
+          </h2>
+          <button id="closeBatchTotpModalBtn" class="icon-btn liquid-pill" type="button" style="width:1.85rem;height:1.85rem;" title="关闭" aria-label="关闭">×</button>
+        </div>
+
+        <div id="batchQrDropzone" class="qr-dropzone">
+          <div class="scan-laser"></div>
+          <div class="qr-caption">
+            支持一次多选、拖入或连续 <strong>Ctrl+V 粘贴</strong> Google 身份验证器「导出账号」生成的第 1 张、第 2 张… 二维码截图<br>
+            <span style="opacity:0.78;">自动离线解析 <code class="font-code">otpauth-migration://</code> 与 <code class="font-code">otpauth://</code>，并按 Gmail 自动匹配已有手账</span>
+          </div>
+          <div class="vault-btn-row" style="justify-content:center;">
+            <button id="pickBatchQrImagesBtn" class="mini-action-btn mint" type="button">📷 选择二维码截图（可多选）</button>
+            <input id="batchQrFileInput" type="file" accept="image/*" multiple style="display:none;">
+          </div>
+          <div class="batch-uri-row">
+            <input id="batchUriInput" class="form-control liquid-input font-code" type="text" placeholder="也可直接粘贴 otpauth-migration:// 或 otpauth:// 链接..." autocomplete="off">
+            <button id="parseBatchUriBtn" class="mini-action-btn liquid-pill" type="button" style="height:2.05rem;flex-shrink:0;">解析链接</button>
+          </div>
+        </div>
+
+        <div id="batchTotpProgressBar" class="batch-progress-bar" style="display:none;"></div>
+
+        <div id="batchTotpToolbar" class="batch-toolbar" style="display:none;">
+          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+            <button id="batchSelectAllBtn" class="mini-action-btn liquid-pill" type="button">全选待绑定</button>
+            <button id="batchSelectNoneBtn" class="mini-action-btn liquid-pill" type="button">取消全选</button>
+          </div>
+          <button id="batchClearListBtn" class="mini-action-btn liquid-pill warn" type="button">清空列表</button>
+        </div>
+
+        <div id="batchTotpList" class="batch-totp-list slim-scroll"></div>
+
+        <div class="modal-foot" style="justify-content:space-between;flex-wrap:wrap;">
+          <span id="batchTotpSummary" style="font-size:max(11px,0.74rem);color:var(--ink-2);">请先选择、拖入或粘贴二维码截图</span>
+          <div style="display:flex;gap:0.45rem;">
+            <button id="cancelBatchTotpBtn" class="btn-ghost" type="button">取消</button>
+            <button id="confirmBatchTotpBtn" class="add-btn jelly-btn-primary" type="button" disabled>✅ 确认批量导入</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reverse Batch Export Google Authenticator QR Modal -->
+    <div id="batchExportTotpModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="batchExportTotpTitle">
+      <div class="modal-panel liquid-glass slim-scroll" style="max-width:46rem;">
+        <div class="modal-head">
+          <h2 id="batchExportTotpTitle" class="modal-title">
+            <span>📤 反向导出 Google 身份验证器迁移二维码（纯离线）</span>
+          </h2>
+          <button id="closeBatchExportModalBtn" class="icon-btn liquid-pill" type="button" style="width:1.85rem;height:1.85rem;" title="关闭" aria-label="关闭">×</button>
+        </div>
+
+        <div class="export-security-note">
+          🔐 导出的二维码包含明文 2FA 种子密钥，可直接在手机 <strong>Google 身份验证器 → 转移账号 → 导入账号</strong> 扫码恢复。请勿分享给他人或上传云相册。
+        </div>
+
+        <div class="export-grid">
+          <div class="export-left">
+            <div class="export-left-head">
+              <span id="exportSelectCountText" style="font-size:max(11px,0.74rem);font-weight:700;">已选 0 个账号</span>
+              <div style="display:flex;gap:0.35rem;">
+                <button id="exportSelectAllBtn" class="mini-action-btn liquid-pill" type="button">全选</button>
+                <button id="exportSelectNoneBtn" class="mini-action-btn liquid-pill" type="button">全不选</button>
+              </div>
+            </div>
+            <div class="export-density-row">
+              <span style="font-size:max(10.5px,0.7rem);color:var(--ink-3);">每张打包数量：</span>
+              <div id="exportDensityGroup" class="density-pills">
+                <button class="density-pill active" data-density="5" type="button">5 个/张（极速好扫）</button>
+                <button class="density-pill" data-density="10" type="button">10 个/张（标准压缩）</button>
+              </div>
+            </div>
+            <div id="exportAccountList" class="export-account-list slim-scroll"></div>
+          </div>
+
+          <div class="export-right">
+            <div id="exportQrStage" class="export-qr-stage"></div>
+            <div id="exportPagerRow" class="export-pager-row" style="display:none;">
+              <button id="exportPrevQrBtn" class="mini-action-btn liquid-pill" type="button">← 上一张</button>
+              <span id="exportPageIndicator" class="font-pixel" style="font-size:max(10px,0.66rem);color:var(--accent-mint);">1 / 1</span>
+              <button id="exportNextQrBtn" class="mini-action-btn liquid-pill" type="button">下一张 →</button>
+            </div>
+            <div id="exportIncludedChips" class="export-included-chips"></div>
+            <div class="vault-btn-row" style="justify-content:center;">
+              <button id="exportCopyMigrationUriBtn" class="mini-action-btn liquid-pill" type="button">📋 复制当前迁移链接</button>
+              <button id="exportDownloadQrPngBtn" class="mini-action-btn mint" type="button">⬇ 保存当前二维码 PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button id="doneBatchExportBtn" class="add-btn jelly-btn-primary" type="button">完成关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Annual Redacted Poster Card Modal -->
+    <div id="posterModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+      <div class="modal-panel liquid-glass slim-scroll" style="max-width:29rem;">
+        <div class="modal-head">
+          <h2 id="posterModalTitle" class="modal-title"><span>✦ 脱敏年度手账战报卡</span></h2>
+          <button id="closePosterModalBtn" class="icon-btn liquid-pill" type="button" style="width:1.85rem;height:1.85rem;" title="关闭" aria-label="关闭">×</button>
+        </div>
+        <div id="posterPreviewBox"></div>
+        <div class="modal-foot">
+          <button id="cancelPosterBtn" class="btn-ghost" type="button">关闭</button>
+          <button id="downloadPosterBtn" class="add-btn jelly-btn-primary" type="button">⬇ 导出高清 PNG 战报图</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Master Passcode Lock Screen -->
+    <div id="lockScreen" class="lock-screen" role="dialog" aria-modal="true" aria-label="输入主口令解锁保险库">
+      <form id="unlockForm" class="lock-card liquid-glass">
+        <input type="text" name="username" value="pixel-vault" autocomplete="username" hidden aria-hidden="true">
+        <div class="brand-squircle" style="width:3.2rem;height:3.2rem;border-radius:0.95rem;">
+          <svg class="brand-mascot pet-sprite" style="width:2.1rem;height:2.1rem;" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="1" width="2" height="2" fill="#fffaf3"/><rect x="8" y="1" width="2" height="2" fill="#fffaf3"/>
+            <rect x="3" y="2" width="1" height="1" fill="#ff9eb5"/><rect x="8" y="2" width="1" height="1" fill="#ff9eb5"/>
+            <rect x="2" y="3" width="8" height="1" fill="#fffaf3"/><rect x="1" y="4" width="10" height="5" fill="#fffaf3"/>
+            <rect x="2" y="9" width="8" height="1" fill="#ece6dc"/>
+            <g class="pet-eye">
+              <rect x="3" y="5" width="1" height="2" fill="#1c1f26"/><rect x="8" y="5" width="1" height="2" fill="#1c1f26"/>
+              <rect x="3" y="5" width="1" height="1" fill="#6ee7b7"/><rect x="8" y="5" width="1" height="1" fill="#6ee7b7"/>
+            </g>
+            <rect x="2" y="7" width="1" height="1" fill="#ff9eb5"/><rect x="9" y="7" width="1" height="1" fill="#ff9eb5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-pixel" style="font-size:1rem;font-weight:700;">PIXEL VAULT LOCKED</div>
+          <p style="margin:0.35rem 0 0;font-size:0.78rem;color:var(--ink-2);">本地保险库已通过 AES-256-GCM 加密，请输入主口令解锁</p>
+        </div>
+        <input id="unlockPasscodeInput" class="form-control liquid-input font-code" type="password" placeholder="输入主口令..." style="width:100%;text-align:center;" autocomplete="current-password" required>
+        <div id="lockErrorText" class="lock-error"></div>
+        <button class="add-btn jelly-btn-primary" type="submit" style="width:100%;justify-content:center;">解锁本地手账</button>
+      </form>
+    </div>
+
+    <!-- Boss Key Privacy Curtain (Ctrl+Shift+H) -->
+    <div id="privacyCurtain" class="privacy-curtain" role="dialog" aria-modal="true" aria-label="隐私防窥模式">
+      <div class="privacy-curtain-card liquid-glass">
+        <div style="font-size:2.2rem;">🛡️</div>
+        <div class="font-pixel" style="font-size:1rem;font-weight:700;">PRIVACY SHIELD ACTIVE</div>
+        <p style="margin:0;font-size:0.8rem;color:var(--ink-2);line-height:1.6;">一键防窥遮罩已启用，账号、密码、手机号与 2FA 动态码已全部隐藏。</p>
+        <button id="resumePrivacyBtn" class="add-btn jelly-btn-primary" type="button">恢复查看（Esc 或 Ctrl+Shift+H）</button>
+      </div>
+    </div>
+
+    <!-- Unclipped Full-Viewport Effects Layers (NEVER clipped by scroll containers!) -->
+    <div id="petFxLayer" class="pet-fx-layer" aria-hidden="true"></div>
+    <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    <div id="toastHost" class="toast-host" aria-live="polite"></div>
+  </div>
+
+  <script src="./vendor/jsqr.js"></script>
+  <script src="./pixel-art.js"></script>
+  <script src="./v2-engine.js"></script>
+  <script src="./storage-client.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

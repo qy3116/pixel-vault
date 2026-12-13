@@ -1,0 +1,61 @@
+{
+  "name": "pixel-vault",
+  "version": "3.0.0",
+  "description": "PIXEL VAULT V3.0 · 软萌像素液态玻璃风本地 Google 账号手账与 2FA 管家（6 套主题 + 外观控制中心 + 2FA 速查墙 + 双向迁移二维码 + 像素宠物牧场）",
+  "main": "electron/main.cjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "start": "node server/launch-app.mjs",
+    "server": "node server/index.mjs",
+    "desktop": "electron .",
+    "test": "node --test tests/vault-core.test.mjs",
+    "build:icon": "node scripts/generate-icon.mjs",
+    "shortcut": "node scripts/create-desktop-shortcut.mjs",
+    "build:win": "electron-builder --win portable nsis",
+    "build:win:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.pixelvault.googlemanager",
+    "productName": "PixelVault",
+    "copyright": "Copyright © 2026 PixelVault",
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "files": [
+      "electron/**/*",
+      "public/**/*",
+      "shared/**/*",
+      "package.json",
+      "!data/**/*",
+      "!prototypes/**/*"
+    ],
+    "win": {
+      "icon": "electron/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "PixelVault-${version}-win-x64-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "PixelVault-${version}-win-x64-setup.exe"
+    }
+  }
+}

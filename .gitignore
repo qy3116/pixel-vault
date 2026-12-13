@@ -1,0 +1,40 @@
+# === PERSONAL SENSITIVE DATA (NEVER COMMIT TO GITHUB!) ===
+data/
+PixelVault-Data/
+backups/
+vault.json
+*.vault.json
+pixel-vault-backup-*.json
+*.pvault
+*.enc
+*.tmp
+.pixelvault-instance.json
+.env
+.env.local
+
+# === DESIGN PROTOTYPES (LOCAL DRAFT HISTORY) ===
+prototypes/
+
+# === DEPENDENCIES & BUILD ARTIFACTS ===
+node_modules/
+dist/
+dist-desktop/
+out/
+release/
+*.exe
+*.dmg
+*.AppImage
+*.zip
+*.blockmap
+
+# === OS / EDITOR / RUNTIME TEMP ===
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+.chrome-app-profile/
+.edge-app-profile/
+.pixelvault-browser-profile/
