@@ -12,8 +12,9 @@ pixel-vault-backup-*.json
 .env
 .env.local
 
-# === DESIGN PROTOTYPES (LOCAL DRAFT HISTORY) ===
+# === DESIGN PROTOTYPES & SEPARATE PERSONAL SITE ===
 prototypes/
+g2een-home/
 
 # === DEPENDENCIES & BUILD ARTIFACTS ===
 node_modules/

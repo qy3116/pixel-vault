@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .font-pixel {
+    font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+@keyframes pet-breathe {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-2px) scaleY(1.03); }
+}
+
+@keyframes pet-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%, 97% { transform: scaleY(0.12); }
+}
+
+@keyframes pet-hop {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  35% { transform: translateY(-12px) scale(1.12); }
+  70% { transform: translateY(0px) scale(0.94); }
+}
+
+@keyframes pet-stroll {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(18px); }
+}
+
+.pet-sprite {
+  image-rendering: pixelated;
+  animation: pet-breathe 2.5s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.pet-sprite .pet-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-blink 4s ease-in-out infinite;
+}
+
+.pet-sprite.pet-hopping {
+  animation: pet-hop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+
+.pet-stroll {
+  animation: pet-stroll 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-sprite,
+  .pet-sprite .pet-eye,
+  .pet-stroll {
+    animation: none !important;
+  }
+}
