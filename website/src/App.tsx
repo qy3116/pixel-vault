@@ -212,9 +212,11 @@ export default function App() {
             <span className="font-pixel whitespace-nowrap text-xs font-bold tracking-tight sm:text-base">
               PIXEL VAULT
             </span>
-            <GlassBadge className="hidden shrink-0 bg-emerald-600 text-white sm:inline-flex" dotColor="#a7f3d0">
-              V3.0
-            </GlassBadge>
+            {!isMobile && (
+              <GlassBadge className="shrink-0 bg-emerald-600 text-white" dotColor="#a7f3d0">
+                V3.0
+              </GlassBadge>
+            )}
           </a>
 
           <nav aria-label="页内导航" className="hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-neutral-600 lg:flex dark:text-neutral-300">
@@ -255,23 +257,25 @@ export default function App() {
               </GlassButtonGroupItem>
             </GlassButtonGroup>
 
-            <GlassButton
-              asChild
-              size="md"
-              material="tinted"
-              className="hidden whitespace-nowrap bg-emerald-600 text-white sm:inline-flex"
-              icon={<Download />}
-              iconPosition="start"
-            >
-              <a href="#download">免费下载</a>
-            </GlassButton>
+            {!isMobile && (
+              <GlassButton
+                asChild
+                size="md"
+                material="tinted"
+                className="whitespace-nowrap bg-emerald-600 text-white"
+                icon={<Download />}
+                iconPosition="start"
+              >
+                <a href="#download">免费下载</a>
+              </GlassButton>
+            )}
           </div>
         </div>
       </header>
 
-      <main id="top" className="mx-auto flex max-w-6xl flex-col gap-10 px-3.5 pt-4 pb-20 sm:gap-12 sm:px-6 sm:pt-6">
+      <main id="top" className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-3.5 pt-4 pb-20 sm:gap-12 sm:px-6 sm:pt-6">
         {/* HERO LAUNCH STAGE — Lush color discs so WebGL2 clear glass refracts dramatically */}
-        <section className="relative isolate overflow-hidden rounded-[26px] bg-[#0b1528] px-4 py-8 text-white shadow-2xl shadow-emerald-950/15 sm:rounded-[36px] sm:px-10 sm:py-14 dark:ring-1 dark:ring-white/10">
+        <section className="relative isolate w-full overflow-hidden rounded-[24px] bg-[#0b1528] px-4 py-8 text-white shadow-2xl shadow-emerald-950/15 sm:rounded-[36px] sm:px-10 sm:py-14 dark:ring-1 dark:ring-white/10">
           <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
             <div
               className="absolute inset-0"
@@ -293,9 +297,9 @@ export default function App() {
               <span>100% 纯本地加密 · 0 外网上传 · MIT 开源</span>
             </div>
 
-            <h1 className="mt-5 text-[26px] leading-[1.2] font-semibold tracking-tight sm:mt-6 sm:text-5xl sm:leading-[1.12]">
+            <h1 className="mt-5 text-2xl leading-[1.22] font-semibold tracking-tight sm:mt-6 sm:text-5xl sm:leading-[1.12]">
               PixelVault · 离线账号与 2FA 手账
-              <span className="mt-1.5 block bg-gradient-to-r from-emerald-200 via-sky-200 to-pink-200 bg-clip-text text-xl text-transparent sm:mt-2 sm:text-3xl">
+              <span className="mt-1.5 block bg-gradient-to-r from-emerald-200 via-sky-200 to-pink-200 bg-clip-text text-base text-transparent sm:mt-2 sm:text-3xl">
                 给 Google 小号安一座软萌液态玻璃小家
               </span>
             </h1>
@@ -344,8 +348,8 @@ export default function App() {
           </div>
 
           {/* 3 Floating WebGL2 GlassCards over vivid wallpaper */}
-          <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-3">
-            <GlassCard tint={0.55} className="flex items-center gap-3.5 p-4">
+          <div className="mx-auto mt-8 grid w-full max-w-4xl grid-cols-1 gap-3.5 sm:mt-10 sm:grid-cols-3 sm:gap-4">
+            <GlassCard tint={0.55} className="flex min-w-0 items-center gap-3.5 p-4">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15">
                 <PixelPetSprite pet={getPixelPet('cat')} className="size-9" />
               </span>
@@ -673,7 +677,7 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="relative isolate grid items-center gap-8 overflow-hidden rounded-[32px] border border-black/[0.06] bg-white/85 p-6 sm:p-9 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] dark:border-white/[0.08] dark:bg-white/[0.03]">
+          <div className="relative isolate grid w-full grid-cols-1 items-center gap-6 overflow-hidden rounded-[24px] border border-black/[0.06] bg-white/85 p-4 sm:gap-8 sm:rounded-[32px] sm:p-9 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] dark:border-white/[0.08] dark:bg-white/[0.03]">
             <div
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-1/3 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(15,40px)]"
@@ -695,7 +699,7 @@ export default function App() {
               onValueChange={setOpenFeature}
               collapsible={false}
               tint={0.82}
-              className="relative flex min-h-0 max-w-full items-center gap-4 sm:min-h-[24rem] dark:[--glass-tint:#141826]"
+              className="relative flex min-h-0 w-full min-w-0 max-w-full items-center gap-4 sm:min-h-[24rem] dark:[--glass-tint:#141826]"
             >
               <div className="hidden flex-col gap-3 sm:flex">
                 <GlassAccordionPrevious aria-label="上一个亮点" />
@@ -787,7 +791,7 @@ export default function App() {
             className="mt-6 rounded-[32px] p-5 transition-all duration-500 sm:p-7"
             style={{ background: activeTheme.backdrop }}
           >
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <p
                 className={`text-sm font-semibold ${
                   activeTheme.darkText ? 'text-neutral-900' : 'text-white'
@@ -837,9 +841,9 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
             {/* Edition 1: Electron Portable .exe */}
-            <div className="relative flex flex-col justify-between rounded-[28px] border border-emerald-500/25 bg-white p-7 shadow-sm dark:bg-white/[0.04]">
+            <div className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-emerald-500/25 bg-white p-5 shadow-sm sm:rounded-[28px] sm:p-7 dark:bg-white/[0.04]">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
@@ -873,8 +877,8 @@ export default function App() {
             </div>
 
             {/* Edition 2: Zero-dep Lightweight Node Window */}
-            <div className="flex flex-col justify-between rounded-[28px] border border-black/[0.07] bg-white p-7 shadow-sm dark:border-white/[0.08] dark:bg-white/[0.04]">
-              <div>
+            <div className="flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-black/[0.07] bg-white p-5 shadow-sm sm:rounded-[28px] sm:p-7 dark:border-white/[0.08] dark:bg-white/[0.04]">
+              <div className="min-w-0">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-sky-500/12 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
                     极客 · 零第三方依赖
