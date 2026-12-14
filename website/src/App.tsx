@@ -38,6 +38,7 @@ import {
 } from '@/components/liquid-glass/glass-accordion'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 import { PixelPetSprite } from '@/components/PixelPetSprite'
+import { RainbowPonyBackdrop } from '@/components/RainbowPonyBackdrop'
 import { getPixelPet, PIXEL_PETS } from '@/data/pixelPets'
 import {
   computeDemoTotp,
@@ -203,7 +204,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-dvh overflow-x-clip bg-[#f7f6f3] text-neutral-900 transition-colors duration-300 dark:bg-[#090c14] dark:text-neutral-100">
+    <div className="relative isolate min-h-dvh overflow-x-clip bg-[#f7f6f3] text-neutral-900 transition-colors duration-300 dark:bg-[#090c14] dark:text-neutral-100">
+      <RainbowPonyBackdrop dark={dark} />
+
       {/* Top Floating Nav (responsive compact fit on 375px phones) */}
       <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/75 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#090c14]/75">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3.5 sm:h-16 sm:gap-3 sm:px-6">
@@ -275,7 +278,7 @@ export default function App() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-3.5 pt-4 pb-20 sm:gap-12 sm:px-6 sm:pt-6">
+      <main id="top" className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-10 px-3.5 pt-4 pb-20 sm:gap-12 sm:px-6 sm:pt-6">
         {/* HERO LAUNCH STAGE — Lush color discs so WebGL2 clear glass refracts dramatically */}
         <section className="relative isolate w-full overflow-hidden rounded-[24px] bg-[#0b1528] px-4 py-8 text-white shadow-2xl shadow-emerald-950/15 sm:rounded-[36px] sm:px-10 sm:py-14 dark:ring-1 dark:ring-white/10">
           <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
@@ -687,7 +690,7 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="relative isolate grid w-full grid-cols-1 items-center gap-6 overflow-hidden rounded-[24px] border border-black/[0.06] bg-white/85 p-4 sm:gap-8 sm:rounded-[32px] sm:p-9 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] dark:border-white/[0.08] dark:bg-white/[0.03]">
+          <div className="relative isolate grid w-full grid-cols-1 items-center gap-6 overflow-hidden rounded-[24px] border border-black/[0.06] bg-white/78 p-4 backdrop-blur-md sm:gap-8 sm:rounded-[32px] sm:p-9 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] dark:border-white/[0.08] dark:bg-[#0d1220]/70">
             <div
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-1/3 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(15,40px)]"
@@ -853,7 +856,7 @@ export default function App() {
 
           <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
             {/* Edition 1: Electron Portable .exe */}
-            <div className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-emerald-500/25 bg-white p-5 shadow-sm sm:rounded-[28px] sm:p-7 dark:bg-white/[0.04]">
+            <div className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-emerald-500/25 bg-white/82 p-5 shadow-sm backdrop-blur-md sm:rounded-[28px] sm:p-7 dark:bg-[#0e1322]/72">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
@@ -893,7 +896,7 @@ export default function App() {
             </div>
 
             {/* Edition 2: Zero-dep Lightweight Node Window */}
-            <div className="flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-black/[0.07] bg-white p-5 shadow-sm sm:rounded-[28px] sm:p-7 dark:border-white/[0.08] dark:bg-white/[0.04]">
+            <div className="flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-black/[0.07] bg-white/82 p-5 shadow-sm backdrop-blur-md sm:rounded-[28px] sm:p-7 dark:border-white/[0.08] dark:bg-[#0e1322]/72">
               <div className="min-w-0">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-sky-500/12 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
@@ -987,7 +990,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-black/[0.06] py-8 text-xs text-neutral-500 dark:border-white/[0.08] dark:text-neutral-400">
+      <footer className="relative z-10 border-t border-black/[0.06] bg-white/65 py-8 text-xs text-neutral-500 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#090c14]/65 dark:text-neutral-400">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-2">
             <img src="/favicon.png" alt="" className="size-5 rounded-md" />
