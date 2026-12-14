@@ -208,7 +208,7 @@ export default function App() {
       <RainbowPonyBackdrop dark={dark} />
 
       {/* Top Floating Nav (responsive compact fit on 375px phones) */}
-      <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/75 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#090c14]/75">
+      <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/55 backdrop-blur-lg backdrop-saturate-150 dark:border-white/[0.08] dark:bg-[#090c14]/55">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3.5 sm:h-16 sm:gap-3 sm:px-6">
           <a href="#top" className="relative flex min-w-0 shrink-0 items-center gap-2">
             <img src="/favicon.png" alt="PixelVault" className="size-8 shrink-0 rounded-xl shadow-sm sm:size-9" />
@@ -279,37 +279,23 @@ export default function App() {
       </header>
 
       <main id="top" className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-10 px-3.5 pt-4 pb-20 sm:gap-12 sm:px-6 sm:pt-6">
-        {/* HERO LAUNCH STAGE — Lush color discs so WebGL2 clear glass refracts dramatically */}
-        <section className="relative isolate w-full overflow-hidden rounded-[24px] bg-[#0b1528] px-4 py-8 text-white shadow-2xl shadow-emerald-950/15 sm:rounded-[36px] sm:px-10 sm:py-14 dark:ring-1 dark:ring-white/10">
-          <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(135deg, #062c2b 0%, #0f172a 42%, #2e1065 78%, #1e1b4b 100%)',
-              }}
-            />
-            <span className="absolute -top-24 -left-16 size-96 rounded-full bg-[#10b981]" />
-            <span className="absolute -top-28 right-[14%] size-80 rounded-full bg-[#38bdf8]" />
-            <span className="absolute right-[-6rem] bottom-[-7rem] size-[26rem] rounded-full bg-[#f472b6]" />
-            <span className="absolute -bottom-28 left-[32%] size-80 rounded-full bg-[#f59e0b]" />
-          </div>
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[#08101e]/48" />
+        {/* HERO LAUNCH STAGE — Crystal-clear Liquid Glass Prism revealing the scrolling Rainbow Pony sky */}
+        <section className="relative isolate w-full overflow-hidden rounded-[24px] border border-white/85 bg-white/30 px-4 py-8 text-neutral-900 shadow-[0_20px_50px_-20px_rgba(24,24,27,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-[6px] backdrop-saturate-[165%] sm:rounded-[36px] sm:px-10 sm:py-14 dark:border-white/16 dark:bg-[#0b1020]/34 dark:text-white dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.18)]">
 
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90 sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs">
-              <ShieldCheck className="size-3.5 shrink-0 text-emerald-300" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white/60 px-3 py-1 text-[11px] font-medium text-neutral-700 shadow-xs backdrop-blur-sm sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs dark:border-white/16 dark:bg-white/10 dark:text-white/90">
+              <ShieldCheck className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-300" />
               <span>100% 纯本地加密 · 0 外网上传 · MIT 开源</span>
             </div>
 
-            <h1 className="mt-5 text-2xl leading-[1.22] font-semibold tracking-tight sm:mt-6 sm:text-5xl sm:leading-[1.12]">
+            <h1 className="mt-5 text-2xl leading-[1.22] font-semibold tracking-tight text-neutral-900 sm:mt-6 sm:text-5xl sm:leading-[1.12] dark:text-white">
               PixelVault · 离线账号与 2FA 手账
-              <span className="mt-1.5 block bg-gradient-to-r from-emerald-200 via-sky-200 to-pink-200 bg-clip-text text-base text-transparent sm:mt-2 sm:text-3xl">
+              <span className="mt-1.5 block bg-gradient-to-r from-emerald-600 via-sky-600 to-pink-600 bg-clip-text text-base text-transparent sm:mt-2 sm:text-3xl dark:from-emerald-200 dark:via-sky-200 dark:to-pink-200">
                 给 Google 小号安一座软萌液态玻璃小家
               </span>
             </h1>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/82 sm:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-700 sm:text-base dark:text-white/82">
               离线 2FA 动态码速查墙 · 32 只会呼吸眨眼的像素守护灵 · 6 套早晚自动换装皮肤 · AES-256-GCM 本地主口令加密。双击即用，把所有秘密稳稳留在自己硬盘里。
             </p>
 
@@ -331,7 +317,7 @@ export default function App() {
               <GlassButton
                 asChild
                 size={isMobile ? 'md' : 'lg'}
-                tint={0.22}
+                tint={0.38}
                 icon={<Play />}
                 iconPosition="start"
               >
@@ -343,7 +329,7 @@ export default function App() {
               <GlassButton
                 asChild
                 size={isMobile ? 'md' : 'lg'}
-                tint={0.16}
+                tint={0.32}
                 icon={<FolderGit2 />}
                 iconPosition="start"
               >
@@ -360,10 +346,10 @@ export default function App() {
             </div>
           </div>
 
-          {/* 3 Floating WebGL2 GlassCards over vivid wallpaper */}
+          {/* 3 Live-Refracting WebGL2 GlassCards over the moving Rainbow Pony sky */}
           <div className="mx-auto mt-8 grid w-full max-w-4xl grid-cols-1 gap-3.5 sm:mt-10 sm:grid-cols-3 sm:gap-4">
-            <GlassCard tint={0.55} className="flex min-w-0 items-center gap-3.5 p-4">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15">
+            <GlassCard live tint={0.34} blur={3} className="flex min-w-0 items-center gap-3.5 p-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-black/[0.06] dark:bg-white/14">
                 <PixelPetSprite pet={getPixelPet('cat')} className="size-9" />
               </span>
               <div>
@@ -372,8 +358,8 @@ export default function App() {
               </div>
             </GlassCard>
 
-            <GlassCard tint={0.55} className="flex items-center gap-3.5 p-4">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15">
+            <GlassCard live tint={0.34} blur={3} className="flex items-center gap-3.5 p-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-black/[0.06] dark:bg-white/14">
                 <PixelPetSprite pet={getPixelPet('key')} className="size-9" />
               </span>
               <div>
@@ -382,8 +368,8 @@ export default function App() {
               </div>
             </GlassCard>
 
-            <GlassCard tint={0.55} className="flex items-center gap-3.5 p-4">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15">
+            <GlassCard live tint={0.34} blur={3} className="flex items-center gap-3.5 p-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-black/[0.06] dark:bg-white/14">
                 <PixelPetSprite pet={getPixelPet('ghost')} className="size-9" />
               </span>
               <div>
@@ -423,6 +409,7 @@ export default function App() {
               </div>
               <GlassButton
                 size={isMobile ? 'sm' : 'lg'}
+                tint={0.34}
                 icon={bossMask ? <Eye /> : <EyeOff />}
                 iconPosition="start"
                 onClick={() => setBossMask((b) => !b)}
@@ -432,21 +419,16 @@ export default function App() {
             </div>
           </div>
 
-          {/* Playground Stage */}
+          {/* Playground Stage — Translucent theme-tinted frosted glass */}
           <div
-            className={`relative isolate mt-6 overflow-hidden rounded-[32px] p-5 shadow-lg sm:p-8 ${
+            className={`relative isolate mt-6 overflow-hidden rounded-[28px] border border-white/80 bg-white/28 p-5 shadow-[0_18px_45px_-18px_rgba(24,24,27,0.14),inset_0_1px_0_rgba(255,255,255,0.92)] backdrop-blur-[6px] backdrop-saturate-[165%] sm:rounded-[32px] sm:p-8 dark:border-white/15 dark:bg-[#0b1020]/34 dark:shadow-[0_22px_54px_-18px_rgba(0,0,0,0.62),inset_0_1px_0_rgba(255,255,255,0.16)] ${
               activeTheme.darkText ? '[--glass-tint:#ffffff]' : '[--glass-tint:#141826]'
             }`}
-            style={{ background: activeTheme.backdrop }}
           >
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-              <span
-                className="absolute -top-16 -left-16 size-64 rounded-full opacity-55"
-                style={{ background: activeTheme.orbA }}
-              />
-              <span
-                className="absolute -right-14 -bottom-16 size-72 rounded-full opacity-55"
-                style={{ background: activeTheme.orbB }}
+              <div
+                className="absolute inset-0 opacity-24 transition-all duration-500 dark:opacity-30"
+                style={{ background: activeTheme.backdrop }}
               />
             </div>
 
@@ -479,7 +461,7 @@ export default function App() {
             {/* TAB 1: Live 2FA Wall */}
             {demoTab === 'totp' && (
               <div className="flex flex-col gap-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/75 px-4 py-3 backdrop-blur-md dark:bg-neutral-900/70">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/62 px-4 py-3 backdrop-blur-md dark:border-white/12 dark:bg-neutral-900/58">
                   <div className="flex items-center gap-2.5 text-sm font-semibold">
                     <span className="size-2.5 rounded-full bg-emerald-500" />
                     <span>全局 30 秒同步倒计时</span>
@@ -510,7 +492,7 @@ export default function App() {
                     const code = computeDemoTotp(acc.seed, 0)
                     const nextCode = computeDemoTotp(acc.seed, 1)
                     return (
-                      <GlassCard key={acc.id} tint={0.78} className="flex flex-col justify-between gap-4 p-5">
+                      <GlassCard key={acc.id} live tint={0.56} blur={4} className="flex flex-col justify-between gap-4 p-5">
                         <div className="flex items-center gap-3">
                           <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-black/[0.06] dark:bg-white/12">
                             <PixelPetSprite pet={pet} className="size-8" />
@@ -551,7 +533,7 @@ export default function App() {
             {/* TAB 2: 3D Holographic Passport & +1 Check-in */}
             {demoTab === 'passport' && (
               <div className="mx-auto grid max-w-4xl items-center gap-6 md:grid-cols-2">
-                <GlassCard tint={0.76} className="flex flex-col justify-between gap-5 p-6">
+                <GlassCard live tint={0.56} blur={4} className="flex flex-col justify-between gap-5 p-6">
                   <div className="flex items-center justify-between">
                     <span
                       className={`font-pixel rounded-full bg-gradient-to-r px-3 py-1 text-[11px] font-bold text-white shadow-sm ${rarity.color}`}
@@ -596,7 +578,7 @@ export default function App() {
                   </div>
                 </GlassCard>
 
-                <GlassCard tint={0.76} className="flex flex-col gap-4 p-6">
+                <GlassCard live tint={0.56} blur={4} className="flex flex-col gap-4 p-6">
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-semibold">近 28 天像素登录热力格</p>
                     <span className="text-xs opacity-65">点左侧 +1 点亮今天</span>
@@ -632,7 +614,7 @@ export default function App() {
             {/* TAB 3: Interactive Pixel Pet Ranch */}
             {demoTab === 'ranch' && (
               <div className="flex flex-col gap-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/75 px-5 py-3.5 backdrop-blur-md dark:bg-neutral-900/70">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/62 px-5 py-3.5 backdrop-blur-md dark:border-white/12 dark:bg-neutral-900/58">
                   <div>
                     <p className="text-sm font-semibold">🐾 像素宠物小牧场（点击任意萌宠听俏皮话！）</p>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400">
@@ -649,7 +631,7 @@ export default function App() {
                   </GlassButton>
                 </div>
 
-                <GlassCard tint={0.68} className="relative overflow-hidden px-6 py-10">
+                <GlassCard live tint={0.50} blur={4} className="relative overflow-hidden px-6 py-10">
                   <div className="grid grid-cols-4 gap-5 sm:grid-cols-8">
                     {RANCH_PETS.map((id, idx) => {
                       const pet = getPixelPet(id)
@@ -690,7 +672,7 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="relative isolate grid w-full grid-cols-1 items-center gap-6 overflow-hidden rounded-[24px] border border-black/[0.06] bg-white/78 p-4 backdrop-blur-md sm:gap-8 sm:rounded-[32px] sm:p-9 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] dark:border-white/[0.08] dark:bg-[#0d1220]/70">
+          <div className="relative isolate grid w-full grid-cols-1 items-center gap-6 overflow-hidden rounded-[24px] border border-white/80 bg-white/32 p-4 shadow-[0_16px_42px_-18px_rgba(24,24,27,0.13),inset_0_1px_0_rgba(255,255,255,0.92)] backdrop-blur-[6px] backdrop-saturate-[165%] sm:gap-8 sm:rounded-[32px] sm:p-9 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] dark:border-white/14 dark:bg-[#0b1020]/34 dark:shadow-[0_20px_50px_-18px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.15)]">
             <div
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-1/3 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(15,40px)]"
@@ -734,21 +716,23 @@ export default function App() {
               </GlassAccordionList>
             </GlassAccordion>
 
-            {/* Right Synchronized Visual Spotlight Card */}
-            <div
-              className="relative isolate flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[28px] p-6 text-white shadow-lg"
-              style={{
-                background: `linear-gradient(145deg, ${activeFeature.accent} 0%, #1e1b4b 100%)`,
-              }}
-            >
-              <div aria-hidden className="absolute inset-0 -z-10">
-                <span className="absolute -top-12 -right-10 size-48 rounded-full bg-white/25" />
-                <span className="absolute -bottom-16 -left-10 size-52 rounded-full bg-[#facc15]/45" />
+            {/* Right Synchronized Visual Spotlight Card — Translucent accent prism */}
+            <div className="relative isolate flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[28px] border border-white/75 bg-white/34 p-6 text-neutral-900 shadow-lg backdrop-blur-[10px] backdrop-saturate-150 dark:border-white/16 dark:bg-[#10162c]/46 dark:text-white">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10 opacity-26 transition-all duration-500 dark:opacity-45"
+                style={{
+                  background: `linear-gradient(145deg, ${activeFeature.accent} 0%, #312e81 100%)`,
+                }}
+              />
+              <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+                <span className="absolute -top-12 -right-10 size-48 rounded-full bg-white/30 blur-2xl dark:bg-white/12" />
+                <span className="absolute -bottom-16 -left-10 size-52 rounded-full bg-[#facc15]/28 blur-2xl dark:bg-[#facc15]/18" />
               </div>
 
-              <GlassCard tint={0.58} className="flex flex-col gap-4 p-6">
+              <GlassCard live tint={0.56} blur={4} className="flex flex-col gap-4 p-6">
                 <div className="flex items-center gap-3.5">
-                  <span className="flex size-14 items-center justify-center rounded-2xl bg-white/15">
+                  <span className="flex size-14 items-center justify-center rounded-2xl bg-black/[0.06] dark:bg-white/14">
                     <PixelPetSprite pet={getPixelPet(activeFeature.petId)} className="size-10" />
                   </span>
                   <div>
@@ -769,7 +753,7 @@ export default function App() {
                 </ul>
               </GlassCard>
 
-              <p className="mt-4 text-xs text-white/75">
+              <p className="mt-4 text-xs font-medium text-neutral-700 dark:text-white/78">
                 提示：点击左侧任意玻璃胶囊或上下箭头，感受 Apple 风格的物理弹簧展开 ✨
               </p>
             </div>
@@ -800,23 +784,17 @@ export default function App() {
             </div>
           </div>
 
-          <div
-            className="mt-6 rounded-[32px] p-5 transition-all duration-500 sm:p-7"
-            style={{ background: activeTheme.backdrop }}
-          >
+          <div className="relative isolate mt-6 overflow-hidden rounded-[28px] border border-white/80 bg-white/28 p-5 shadow-[0_18px_45px_-18px_rgba(24,24,27,0.14),inset_0_1px_0_rgba(255,255,255,0.92)] backdrop-blur-[6px] backdrop-saturate-[165%] transition-all duration-500 sm:rounded-[32px] sm:p-7 dark:border-white/15 dark:bg-[#0b1020]/34">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 -z-10 opacity-28 transition-all duration-500 dark:opacity-36"
+              style={{ background: activeTheme.backdrop }}
+            />
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <p
-                className={`text-sm font-semibold ${
-                  activeTheme.darkText ? 'text-neutral-900' : 'text-white'
-                }`}
-              >
+              <p className="rounded-full bg-white/68 px-3 py-1 text-xs font-semibold text-neutral-900 backdrop-blur-md sm:text-sm dark:bg-black/45 dark:text-white">
                 当前皮肤：{activeTheme.label} · {activeTheme.desc}
               </p>
-              <span
-                className={`font-mono-code text-xs ${
-                  activeTheme.darkText ? 'text-neutral-700' : 'text-white/75'
-                }`}
-              >
+              <span className="font-mono-code rounded-full bg-white/62 px-2.5 py-1 text-xs text-neutral-700 backdrop-blur-md dark:bg-black/40 dark:text-white/80">
                 共 {PIXEL_PETS.length} 只 · 点击互动
               </span>
             </div>
@@ -827,7 +805,7 @@ export default function App() {
                   key={pet.id}
                   type="button"
                   onClick={() => handlePetClick(pet.id)}
-                  className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border border-white/30 bg-white/65 px-2 py-3 backdrop-blur-md transition duration-200 hover:-translate-y-1 hover:bg-white/90 hover:shadow-md dark:border-white/15 dark:bg-neutral-950/50 dark:hover:bg-neutral-900/80"
+                  className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border border-white/55 bg-white/54 px-2 py-3 backdrop-blur-md transition duration-200 hover:-translate-y-1 hover:bg-white/82 hover:shadow-md dark:border-white/15 dark:bg-neutral-950/42 dark:hover:bg-neutral-900/72"
                 >
                   <PixelPetSprite
                     pet={pet}
@@ -856,7 +834,7 @@ export default function App() {
 
           <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
             {/* Edition 1: Electron Portable .exe */}
-            <div className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-emerald-500/25 bg-white/82 p-5 shadow-sm backdrop-blur-md sm:rounded-[28px] sm:p-7 dark:bg-[#0e1322]/72">
+            <div className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-emerald-500/30 bg-white/34 p-5 shadow-[0_16px_40px_-18px_rgba(24,24,27,0.14),inset_0_1px_0_rgba(255,255,255,0.92)] backdrop-blur-[6px] backdrop-saturate-[165%] sm:rounded-[28px] sm:p-7 dark:border-emerald-400/22 dark:bg-[#0b1020]/36">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
@@ -896,7 +874,7 @@ export default function App() {
             </div>
 
             {/* Edition 2: Zero-dep Lightweight Node Window */}
-            <div className="flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-black/[0.07] bg-white/82 p-5 shadow-sm backdrop-blur-md sm:rounded-[28px] sm:p-7 dark:border-white/[0.08] dark:bg-[#0e1322]/72">
+            <div className="flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-white/80 bg-white/34 p-5 shadow-[0_16px_40px_-18px_rgba(24,24,27,0.14),inset_0_1px_0_rgba(255,255,255,0.92)] backdrop-blur-[6px] backdrop-saturate-[165%] sm:rounded-[28px] sm:p-7 dark:border-white/14 dark:bg-[#0b1020]/36">
               <div className="min-w-0">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-sky-500/12 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
@@ -976,7 +954,7 @@ export default function App() {
             <GlassAccordion
               variant="tiles"
               defaultValue={['privacy']}
-              tint={0.82}
+              tint={0.62}
               className="w-full max-w-xl dark:[--glass-tint:#141826]"
             >
               {FAQ_ITEMS.map((item) => (
@@ -990,7 +968,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="relative z-10 border-t border-black/[0.06] bg-white/65 py-8 text-xs text-neutral-500 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#090c14]/65 dark:text-neutral-400">
+      <footer className="relative z-10 border-t border-black/[0.06] bg-white/48 py-8 text-xs text-neutral-600 backdrop-blur-[10px] backdrop-saturate-150 dark:border-white/[0.08] dark:bg-[#090c14]/50 dark:text-neutral-400">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-2">
             <img src="/favicon.png" alt="" className="size-5 rounded-md" />

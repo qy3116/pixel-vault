@@ -370,7 +370,7 @@ export function RainbowPonyBackdrop({ dark }: RainbowPonyBackdropProps) {
       const isCompact = w < 640
       const laneCount = isCompact ? 8 : 12
       const maxPonies = isCompact ? 2 : 3
-      const px = w >= 1680 ? 6 : isCompact ? 4 : 5
+      const px = w >= 1280 ? 6 : isCompact ? 4 : 5
       const rb = isDark ? RAINBOW_DARK : RAINBOW_LIGHT
       const diag = Math.hypot(w, h)
       const rad = (-ANGLE_DEG * Math.PI) / 180
@@ -380,11 +380,11 @@ export function RainbowPonyBackdrop({ dark }: RainbowPonyBackdropProps) {
       ctx.save()
       ctx.translate(w * 0.5, h * 0.5)
       ctx.rotate(rad)
-      const stripeH = Math.max(2, Math.round(px * 0.44))
+      const stripeH = Math.max(2, Math.round(px * 0.46))
 
       for (let li = 0; li < laneCount; li++) {
         const py = perpOffsets[li]
-        const laneAlpha = (isDark ? 0.115 : 0.135) * (li % 2 === 0 ? 1.0 : 0.72)
+        const laneAlpha = (isDark ? 0.125 : 0.145) * (li % 2 === 0 ? 1.0 : 0.74)
         ctx.globalAlpha = laneAlpha
         for (let i = 0; i < rb.length; i++) {
           ctx.fillStyle = rb[i]
@@ -394,7 +394,7 @@ export function RainbowPonyBackdrop({ dark }: RainbowPonyBackdropProps) {
         const dotSpan = 190
         const dirSign = li % 2 === 1 ? -1 : 1
         const drift = (((t * (16 + (li % 4) * 4) * dirSign + li * 53) % dotSpan) + dotSpan) % dotSpan
-        ctx.globalAlpha = isDark ? 0.28 : 0.25
+        ctx.globalAlpha = isDark ? 0.30 : 0.26
         for (let dx = -diag * 0.62 + drift; dx < diag * 0.62; dx += dotSpan) {
           ctx.fillStyle = rb[(li + Math.abs(Math.round(dx / dotSpan))) % rb.length]
           ctx.fillRect(Math.floor(dx), Math.floor(py - px), px, px)
@@ -404,11 +404,11 @@ export function RainbowPonyBackdrop({ dark }: RainbowPonyBackdropProps) {
 
       // 2) Up to 3 staggered bidirectional unicorns across the 12 parallel lanes
       //    Speed scales gracefully with viewport diagonal so desktop & ultrawide feel equally calm.
-      const baseScaleDur = Math.max(6.4, Math.min(13.5, diag / 165))
+      const baseScaleDur = Math.max(6.4, Math.min(12.2, diag / 175))
       const runners = [
-        { crossDur: baseScaleDur * 1.0, gap: 1.6, phase: baseScaleDur * 0.36, scale: 0.96, alpha: 0.92 },
-        { crossDur: baseScaleDur * 1.24, gap: 3.1, phase: baseScaleDur * 0.88, scale: 0.80, alpha: 0.78 },
-        { crossDur: baseScaleDur * 1.46, gap: 4.0, phase: baseScaleDur * 0.16, scale: 0.68, alpha: 0.64 },
+        { crossDur: baseScaleDur * 1.0, gap: 1.2, phase: baseScaleDur * 0.48, scale: 1.04, alpha: 0.98 },
+        { crossDur: baseScaleDur * 1.22, gap: 2.2, phase: baseScaleDur * 0.72, scale: 0.90, alpha: 0.90 },
+        { crossDur: baseScaleDur * 1.42, gap: 3.0, phase: baseScaleDur * 0.24, scale: 0.78, alpha: 0.80 },
       ]
 
       const usedLanes = new Set<number>()
