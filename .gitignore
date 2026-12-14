@@ -1,5 +1,5 @@
 # === PERSONAL SENSITIVE DATA (NEVER COMMIT TO GITHUB!) ===
-data/
+/data/
 PixelVault-Data/
 backups/
 vault.json
