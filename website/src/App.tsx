@@ -18,7 +18,6 @@ import {
 } from 'lucide-react'
 import {
   GlassActionButton,
-  GlassBadge,
   GlassButton,
   GlassButtonGroup,
   GlassButtonGroupItem,
@@ -215,11 +214,6 @@ export default function App() {
             <span className="font-pixel whitespace-nowrap text-xs font-bold tracking-tight sm:text-base">
               PIXEL VAULT
             </span>
-            {!isMobile && (
-              <GlassBadge className="shrink-0 bg-emerald-600 text-white" dotColor="#a7f3d0">
-                V3.0
-              </GlassBadge>
-            )}
           </a>
 
           <nav aria-label="页内导航" className="hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-neutral-600 lg:flex dark:text-neutral-300">
@@ -387,7 +381,7 @@ export default function App() {
               INTERACTIVE DEMO
             </span>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-              不用下载，先在网页里亲手试玩 V3.0
+              不用下载，先在网页里亲手试玩
             </h2>
             <p className="mt-2 max-w-xl text-sm text-neutral-600 dark:text-neutral-400">
               以下均为纯虚构演示数据。点一点滑块标签，体验会跟着手指跑的液态玻璃透镜 ✨
@@ -972,7 +966,7 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-2">
             <img src="/favicon.png" alt="" className="size-5 rounded-md" />
-            <span>PixelVault V3.0 · MIT License · Crafted with </span>
+            <span>PixelVault · MIT License · Crafted with </span>
             <a
               href="https://github.com/bilalgursen/liquid-glass"
               target="_blank"
