@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import {
   ArrowRight,
   Check,
@@ -62,8 +62,19 @@ const RANCH_PETS = ['cat', 'pikachu', 'kirby', 'robot', 'sprout', 'yoshi', 'eeve
 
 const REPO_URL = 'https://github.com/qy3116/pixel-vault'
 const RELEASES_URL = 'https://github.com/qy3116/pixel-vault/releases'
+const MOBILE_MQ = '(max-width: 639px)'
+const subscribeMobile = (cb: () => void) => {
+  const m = window.matchMedia(MOBILE_MQ)
+  m.addEventListener('change', cb)
+  return () => m.removeEventListener('change', cb)
+}
 
 export default function App() {
+  const isMobile = useSyncExternalStore(
+    subscribeMobile,
+    () => window.matchMedia(MOBILE_MQ).matches,
+    () => false,
+  )
   const [dark, setDark] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false
     const saved = localStorage.getItem('pv_site_theme')
@@ -192,16 +203,16 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-dvh bg-[#f7f6f3] text-neutral-900 transition-colors duration-300 dark:bg-[#090c14] dark:text-neutral-100">
-      {/* Top Floating Nav (strict 40px control row) */}
+    <div className="min-h-dvh overflow-x-clip bg-[#f7f6f3] text-neutral-900 transition-colors duration-300 dark:bg-[#090c14] dark:text-neutral-100">
+      {/* Top Floating Nav (responsive compact fit on 375px phones) */}
       <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/75 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#090c14]/75">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <a href="#top" className="relative flex shrink-0 items-center gap-2.5">
-            <img src="/favicon.png" alt="PixelVault" className="size-9 shrink-0 rounded-xl shadow-sm" />
-            <span className="font-pixel whitespace-nowrap text-sm font-bold tracking-tight sm:text-base">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3.5 sm:h-16 sm:gap-3 sm:px-6">
+          <a href="#top" className="relative flex min-w-0 shrink-0 items-center gap-2">
+            <img src="/favicon.png" alt="PixelVault" className="size-8 shrink-0 rounded-xl shadow-sm sm:size-9" />
+            <span className="font-pixel whitespace-nowrap text-xs font-bold tracking-tight sm:text-base">
               PIXEL VAULT
             </span>
-            <GlassBadge className="shrink-0 bg-emerald-600 text-white" dotColor="#a7f3d0">
+            <GlassBadge className="hidden shrink-0 bg-emerald-600 text-white sm:inline-flex" dotColor="#a7f3d0">
               V3.0
             </GlassBadge>
           </a>
@@ -214,15 +225,15 @@ export default function App() {
             <a href="#faq" className="transition hover:text-emerald-600 dark:hover:text-emerald-400">FAQ</a>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <GlassButtonGroup
               aria-label="快捷入口"
-              size="md"
+              size={isMobile ? 'sm' : 'md'}
               className="bg-white text-neutral-900 dark:bg-neutral-800 dark:text-white"
             >
               <GlassButtonGroupItem
                 aria-label={dark ? '切换浅色模式' : '切换深色模式'}
-                reveal={dark ? '浅色' : '深色'}
+                reveal={isMobile ? undefined : dark ? '浅色' : '深色'}
                 onClick={() => setDark((d) => !d)}
               >
                 {dark ? <Sun /> : <Moon />}
@@ -230,14 +241,14 @@ export default function App() {
               <GlassButtonGroupSeparator />
               <GlassButtonGroupItem
                 aria-label="访问作者主页 g2een.dpdns.org"
-                reveal="主页"
+                reveal={isMobile ? undefined : '主页'}
                 onClick={() => window.open('https://g2een.dpdns.org', '_blank', 'noopener,noreferrer')}
               >
                 <Home />
               </GlassButtonGroupItem>
               <GlassButtonGroupItem
                 aria-label="打开 GitHub 源码"
-                reveal="GitHub"
+                reveal={isMobile ? undefined : 'GitHub'}
                 onClick={() => window.open(REPO_URL, '_blank', 'noopener,noreferrer')}
               >
                 <FolderGit2 />
@@ -258,9 +269,9 @@ export default function App() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto flex max-w-6xl flex-col gap-12 px-4 pt-6 pb-20 sm:px-6">
+      <main id="top" className="mx-auto flex max-w-6xl flex-col gap-10 px-3.5 pt-4 pb-20 sm:gap-12 sm:px-6 sm:pt-6">
         {/* HERO LAUNCH STAGE — Lush color discs so WebGL2 clear glass refracts dramatically */}
-        <section className="relative isolate overflow-hidden rounded-[36px] bg-[#0b1528] px-6 py-10 text-white shadow-2xl shadow-emerald-950/15 sm:px-10 sm:py-14 dark:ring-1 dark:ring-white/10">
+        <section className="relative isolate overflow-hidden rounded-[26px] bg-[#0b1528] px-4 py-8 text-white shadow-2xl shadow-emerald-950/15 sm:rounded-[36px] sm:px-10 sm:py-14 dark:ring-1 dark:ring-white/10">
           <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
             <div
               className="absolute inset-0"
@@ -277,25 +288,26 @@ export default function App() {
           <div aria-hidden className="absolute inset-0 -z-10 bg-[#08101e]/48" />
 
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium text-white/90">
-              <ShieldCheck className="size-3.5 text-emerald-300" />
-              100% 纯本地加密 · 运行期间 0 外网请求 · MIT 开源免费
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90 sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs">
+              <ShieldCheck className="size-3.5 shrink-0 text-emerald-300" />
+              <span>100% 纯本地加密 · 0 外网上传 · MIT 开源</span>
             </div>
 
-            <h1 className="mt-6 text-3xl leading-[1.12] font-semibold tracking-tight sm:text-5xl">
-              给你的 Google 小号，
-              <br className="hidden sm:inline" />
-              安一座<span className="bg-gradient-to-r from-emerald-200 via-sky-200 to-pink-200 bg-clip-text text-transparent">软萌液态玻璃手账</span>
+            <h1 className="mt-5 text-[26px] leading-[1.2] font-semibold tracking-tight sm:mt-6 sm:text-5xl sm:leading-[1.12]">
+              PixelVault · 离线账号与 2FA 手账
+              <span className="mt-1.5 block bg-gradient-to-r from-emerald-200 via-sky-200 to-pink-200 bg-clip-text text-xl text-transparent sm:mt-2 sm:text-3xl">
+                给 Google 小号安一座软萌液态玻璃小家
+              </span>
             </h1>
 
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/82 sm:text-base">
               离线 2FA 动态码速查墙 · 32 只会呼吸眨眼的像素守护灵 · 6 套早晚自动换装皮肤 · AES-256-GCM 本地主口令加密。双击即用，把所有秘密稳稳留在自己硬盘里。
             </p>
 
-            {/* Strict 48px CTA Row (>= 10px gap) */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            {/* CTA Row (md on mobile, lg on desktop; >= 10px gap) */}
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3">
               <GlassActionButton
-                size="lg"
+                size={isMobile ? 'md' : 'lg'}
                 material="tinted"
                 className="bg-emerald-500 text-white"
                 icon={<Download />}
@@ -304,12 +316,12 @@ export default function App() {
                 resetAfter={2600}
                 onAction={handleDownloadAction}
               >
-                免费下载 Windows 版
+                下载 Windows 版
               </GlassActionButton>
 
               <GlassButton
                 asChild
-                size="lg"
+                size={isMobile ? 'md' : 'lg'}
                 tint={0.22}
                 icon={<Play />}
                 iconPosition="start"
@@ -319,7 +331,7 @@ export default function App() {
 
               <GlassButton
                 asChild
-                size="lg"
+                size={isMobile ? 'md' : 'lg'}
                 tint={0.16}
                 icon={<FolderGit2 />}
                 iconPosition="start"
@@ -378,20 +390,22 @@ export default function App() {
               以下均为纯虚构演示数据。点一点滑块标签，体验会跟着手指跑的液态玻璃透镜 ✨
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <GlassTabs
-                aria-label="试玩视图切换"
-                size="lg"
-                value={demoTab}
-                onValueChange={(v) => setDemoTab(v as 'totp' | 'passport' | 'ranch')}
-                options={[
-                  { value: 'totp', label: '2FA 速查墙' },
-                  { value: 'passport', label: '3D 打卡通行证' },
-                  { value: 'ranch', label: '像素宠物牧场' },
-                ]}
-              />
+            <div className="mt-6 flex max-w-full flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              <div className="max-w-full overflow-x-auto [scrollbar-width:none]">
+                <GlassTabs
+                  aria-label="试玩视图切换"
+                  size={isMobile ? 'sm' : 'lg'}
+                  value={demoTab}
+                  onValueChange={(v) => setDemoTab(v as 'totp' | 'passport' | 'ranch')}
+                  options={[
+                    { value: 'totp', label: isMobile ? '2FA 墙' : '2FA 速查墙' },
+                    { value: 'passport', label: isMobile ? '3D 打卡' : '3D 打卡通行证' },
+                    { value: 'ranch', label: isMobile ? '宠物牧场' : '像素宠物牧场' },
+                  ]}
+                />
+              </div>
               <GlassButton
-                size="lg"
+                size={isMobile ? 'sm' : 'lg'}
                 icon={bossMask ? <Eye /> : <EyeOff />}
                 iconPosition="start"
                 onClick={() => setBossMask((b) => !b)}
@@ -681,7 +695,7 @@ export default function App() {
               onValueChange={setOpenFeature}
               collapsible={false}
               tint={0.82}
-              className="relative flex min-h-[24rem] items-center gap-4 dark:[--glass-tint:#141826]"
+              className="relative flex min-h-0 max-w-full items-center gap-4 sm:min-h-[24rem] dark:[--glass-tint:#141826]"
             >
               <div className="hidden flex-col gap-3 sm:flex">
                 <GlassAccordionPrevious aria-label="上一个亮点" />
@@ -758,10 +772,10 @@ export default function App() {
               切换下方主题色盘预览氛围，点击任意小宠物就能摸摸头听它说话！
             </p>
 
-            <div className="mt-5">
+            <div className="mt-5 max-w-full overflow-x-auto pb-1 [scrollbar-width:none]">
               <GlassTabs
                 aria-label="预览 6 套主题皮肤"
-                size="md"
+                size={isMobile ? 'sm' : 'md'}
                 value={activeThemeId}
                 onValueChange={(v) => setActiveThemeId(v as typeof activeThemeId)}
                 options={THEME_PREVIEWS.map((t) => ({ value: t.id, label: t.label }))}
@@ -872,8 +886,8 @@ export default function App() {
                   不用装任何 npm 依赖，仅监听 127.0.0.1 回环地址，自动以无地址栏独立应用窗口打开，Windows 双击 .vbs 静默启动无黑框。
                 </p>
 
-                <div className="mt-4 flex items-center justify-between gap-2 rounded-2xl border border-black/[0.08] bg-neutral-950 px-4 py-3 text-xs text-emerald-300">
-                  <code className="font-mono-code truncate">
+                <div className="mt-4 flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-2xl border border-black/[0.08] bg-neutral-950 px-3.5 py-3 text-xs text-emerald-300 sm:px-4">
+                  <code className="font-mono-code min-w-0 flex-1 truncate">
                     git clone {REPO_URL}.git && cd pixel-vault && npm start
                   </code>
                   <button
@@ -913,7 +927,7 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="relative isolate mx-auto flex max-w-2xl items-center justify-center py-4">
+          <div className="relative isolate mx-auto flex max-w-2xl items-center justify-center overflow-hidden rounded-[28px] py-4">
             <div
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-1/2 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(15,40px)]"
