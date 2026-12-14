@@ -266,7 +266,9 @@ export default function App() {
                 icon={<Download />}
                 iconPosition="start"
               >
-                <a href="#download">免费下载</a>
+                <a href="#download" draggable={false} onDragStart={(e) => e.preventDefault()}>
+                  免费下载
+                </a>
               </GlassButton>
             )}
           </div>
@@ -330,7 +332,9 @@ export default function App() {
                 icon={<Play />}
                 iconPosition="start"
               >
-                <a href="#playground">在线互动试玩</a>
+                <a href="#playground" draggable={false} onDragStart={(e) => e.preventDefault()}>
+                  在线互动试玩
+                </a>
               </GlassButton>
 
               <GlassButton
@@ -340,7 +344,13 @@ export default function App() {
                 icon={<FolderGit2 />}
                 iconPosition="start"
               >
-                <a href={REPO_URL} target="_blank" rel="noreferrer">
+                <a
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  draggable={false}
+                  onDragStart={(e) => e.preventDefault()}
+                >
                   GitHub 源码
                 </a>
               </GlassButton>
@@ -869,7 +879,13 @@ export default function App() {
                   icon={<Download />}
                   iconPosition="start"
                 >
-                  <a href={RELEASES_URL} target="_blank" rel="noreferrer">
+                  <a
+                    href={RELEASES_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    draggable={false}
+                    onDragStart={(e) => e.preventDefault()}
+                  >
                     前往 Releases 下载
                   </a>
                 </GlassButton>
@@ -911,7 +927,13 @@ export default function App() {
                   icon={<Terminal />}
                   iconPosition="start"
                 >
-                  <a href={REPO_URL} target="_blank" rel="noreferrer">
+                  <a
+                    href={REPO_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    draggable={false}
+                    onDragStart={(e) => e.preventDefault()}
+                  >
                     查看 GitHub 仓库
                   </a>
                 </GlassButton>
